@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing tools | BugAura Labs</title><meta name="description" content="Explore QA Lab, Stickies and the Playwright Pytest Skill."><link rel="canonical" href="https://bugauralabs.studio/products.html"><link rel="icon" href="/favicon.ico"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formsubmit.co mailto:; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://unpkg.com; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com; upgrade-insecure-requests"/>
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DGR1PM1XRW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DGR1PM1XRW');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161618;--muted:#5a5a62;--soft:#f6f4ee;--line:#e4e1da;--accent:#ff3962;--white:#fff}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.skip{position:absolute;left:-9999px;top:auto}
+.skip:focus{left:16px;top:12px;z-index:1000;background:var(--ink);color:#fff;padding:.7rem 1rem}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.nav{position:sticky;top:0;z-index:50;height:72px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{height:30px;width:auto;display:block}
+.navlinks{display:flex;align-items:center;gap:1.4rem;font:500 .74rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks a:hover,.navlinks a:focus-visible{color:var(--accent)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;text-decoration:none;border-radius:999px;padding:.78rem 1.35rem;font:600 .9rem "Sora",sans-serif;transition:transform .2s,background .2s,box-shadow .2s}
+.button:hover{transform:translateY(-2px)}
+.primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(255,57,98,.18)}
+.secondary{border:1px solid var(--ink);color:var(--ink)}
+.eyebrow{font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero{padding:clamp(5rem,10vw,8rem) 0 clamp(4rem,8vw,6.5rem);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:clamp(2.5rem,7vw,6rem);align-items:end}
+h1,h2,h3,p{margin-top:0}
+h1{font:800 clamp(2.55rem,6vw,5.25rem)/.98 "Sora",sans-serif;letter-spacing:-.045em;max-width:13ch;margin:.9rem 0 1.5rem}
+.lede{font-size:clamp(1.04rem,2vw,1.2rem);line-height:1.7;color:var(--muted);max-width:58ch;margin-bottom:2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-note{border-top:1px solid var(--line);padding-top:1.2rem}
+.hero-note strong{display:block;font:600 1rem "Sora",sans-serif;margin-bottom:.4rem}
+.hero-note p{color:var(--muted);margin:0}
+.band{background:var(--ink);color:#fff}
+.signal-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.signal{padding:1.5rem 0}
+.signal+.signal{border-left:1px solid #343438;padding-left:2rem}
+.signal span{display:block;color:#a7a7ae;font-size:.82rem}
+.signal strong{font:600 1rem "Sora",sans-serif}
+.section{padding:clamp(4.5rem,8vw,7rem) 0}
+.section.soft{background:var(--soft);border-block:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:2rem 5rem;margin-bottom:3rem}
+h2{font:700 clamp(1.9rem,4vw,3rem)/1.08 "Sora",sans-serif;letter-spacing:-.035em;margin:.75rem 0 0}
+.section-intro{font-size:1.05rem;color:var(--muted);max-width:60ch;margin:2rem 0 0}
+.service-list{border-top:1px solid var(--line)}
+.service-row{display:grid;grid-template-columns:64px minmax(190px,.65fr) 1.35fr;gap:1.5rem;padding:1.65rem 0;border-bottom:1px solid var(--line);align-items:start}
+.index{font:500 .72rem "JetBrains Mono",monospace;color:var(--accent);padding-top:.25rem}
+.service-row h3{font:600 1.05rem "Sora",sans-serif;margin:0}
+.service-row p{color:var(--muted);margin:0;max-width:64ch}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem 6rem}
+.proof-list{list-style:none;padding:0;margin:1.8rem 0 0}
+.proof-list li{padding:1rem 0;border-top:1px solid var(--line)}
+.proof-list strong{font-family:"Sora",sans-serif;display:block;margin-bottom:.2rem}
+.proof-list span{color:var(--muted)}
+.deliverables{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.deliverables li{display:grid;grid-template-columns:24px 1fr;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.deliverables b{color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:1.5rem 1.5rem 0 0}
+.step+.step{border-left:1px solid var(--line);padding-left:1.5rem}
+.step span{font:500 .68rem "JetBrains Mono",monospace;color:var(--accent)}
+.step h3{font:600 1rem "Sora",sans-serif;margin:.65rem 0 .35rem}
+.step p{font-size:.9rem;color:var(--muted);margin:0}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.price{border:1px solid var(--line);border-radius:8px;padding:1.5rem;background:#fff}
+.price.featured{border-color:var(--ink);box-shadow:inset 0 3px 0 var(--accent)}
+.price-label{font:500 .66rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.price h3{font:600 1.18rem "Sora",sans-serif;margin:.65rem 0}
+.amount{font:700 2rem "Sora",sans-serif;margin-bottom:.75rem}
+.price p{color:var(--muted);font-size:.9rem}
+.faq{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:1.15rem 0}
+summary{cursor:pointer;font:600 1rem "Sora",sans-serif;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";color:var(--accent)}
+details[open] summary::after{content:"-"}
+details p{color:var(--muted);max-width:70ch;margin:.8rem 0 0}
+.cta{background:var(--ink);color:#fff;padding:clamp(4rem,8vw,6rem) 0}
+.cta-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:end}
+.cta h2{max-width:14ch;margin:.8rem 0 1rem}
+.cta p{color:#b8b8bf;max-width:58ch}
+.cta-contact{text-align:right}
+.cta-contact a:not(.button){display:block;color:#fff;margin-top:.8rem}
+.footer{padding:2rem 0;border-top:1px solid var(--line)}
+.footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+.footer nav{display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:760px){
+ .navlinks a:not(.button){display:none}
+ .hero-grid,.section-head,.two-col,.cta-grid{grid-template-columns:1fr}
+ .hero-note{max-width:42ch}
+ .signal-grid{grid-template-columns:1fr}
+ .signal+.signal{border-left:0;border-top:1px solid #343438;padding-left:0}
+ .service-row{grid-template-columns:42px 1fr}
+ .service-row p{grid-column:2}
+ .steps,.price-grid{grid-template-columns:1fr}
+ .step+.step{border-left:0;border-top:1px solid var(--line);padding-left:0}
+ .step{padding:1.25rem 0}
+ .cta-contact{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+
+.navlinks .primary,.primary{background:#ba2148;color:white}
+h1,h2{letter-spacing:0} .hero h1{font-size:3.8rem;line-height:1.05}.hero-grid{align-items:center}.hero-note{background:#faf9f6;padding:1.4rem;border-top:3px solid #26232a}.hero-note dl{margin:1rem 0}.hero-note dt{font-weight:700}.hero-note dd{margin:0 0 .75rem;color:#484750}.hero-note summary{font:600 .95rem inherit}.hero-note ol{padding-left:1.4rem}
+.form{display:grid;gap:1rem;max-width:42rem}.form label{font-weight:600}.form input:not([type=hidden]),.form textarea{display:block;width:100%;font:inherit;padding:.65rem;border:1px solid #888;border-radius:4px}.form button{justify-self:start;border:0;cursor:pointer}.form button:disabled{opacity:.65}
+:focus-visible{outline:3px solid #276398;outline-offset:3px}.eyebrow,.index,.price-label{color:#a52242}.nav{height:auto}.nav .wrap{min-height:66px}.menu{display:none}section[id]{scroll-margin-top:80px}.wrap>*{min-width:0}
+@media(max-width:760px){.hero h1{font-size:2.6rem}.navlinks{display:none}.menu{display:block}.menu nav{position:absolute;right:0;top:100%;background:white;border:1px solid var(--line);padding:.8rem 1.2rem}.menu a{display:block;padding:.55rem}.hero-note{max-width:none}.hero{padding:3rem 0}.section-head{gap:1rem}.section-intro{margin:0}.logo{max-width:55vw}.service-row{grid-template-columns:1fr}.service-row p{grid-column:auto}}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header class="nav"><div class="wrap"><a href="/" aria-label="BugAura Labs home"><img class="logo" src="/assets/logo-wordmark-t.png" alt="BugAura Labs"></a><nav class="navlinks"><a href="/#work">Sample work</a> <a href="/software-testing-services.html">Services</a> <a href="/#pricing">Pricing</a> <a href="/products.html">Products</a> <a class="button primary" href="/#contact">Get a free audit</a></nav><details class="menu"><summary>Menu</summary><nav><a href="/#work">Sample work</a> <a href="/software-testing-services.html">Services</a> <a href="/#pricing">Pricing</a> <a href="/products.html">Products</a> <a class="button primary" href="/#contact">Get a free audit</a></nav></details></div></header><main id="main"><section class="section wrap"><h1>Testing tools</h1><div class="service-list"><article><h2><a href="https://qaura.bugauralabs.studio/">QA Lab</a></h2><p>Manage test cases, bugs and release blockers.</p></article><article><h2><a href="https://sticky-note-ec790.web.app/">Stickies</a></h2><p>Organise observations from an exploratory testing session.</p></article><article><h2><a href="https://github.com/MKJaswanth/playwright-pytest-qa-skill">Playwright Pytest Skill</a></h2><p>Start a regression suite using Playwright and pytest.</p></article></div></section></main><footer class="footer"><div class="wrap"><span>BugAura Labs</span><nav><a href="/blogs.html">Field notes</a><a href="/privacy.html">Privacy</a><a href="https://www.linkedin.com/company/bugauralabs">LinkedIn</a><a href="mailto:jaswanth@bugauralabs.studio">Email</a></nav></div></footer></body></html>
